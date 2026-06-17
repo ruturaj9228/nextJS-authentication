@@ -31,15 +31,15 @@ export async function POST(request: NextRequest) {
 
         // Generate JWT token
         const token = jwt.sign(
-            { id: user._id, email: user.email },
+            { id: user._id, email: user.email, username: user.username },
             process.env.TOKEN_SECRET!,
             { expiresIn: "1d" }
         );
 
         const response = NextResponse.json({
             message: "Login successful",
-            token: token
-        }, { status: 200 });
+            success: true,
+        });
         
         response.cookies.set("token", token, {httpOnly: true})
 
